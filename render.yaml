@@ -1,8 +1,0 @@
-services:
-  - type: worker
-    name: mythos-bot
-    runtime: docker
-    plan: starter
-    envVars:
-      - key: DISCORD_BOT_TOKEN
-        sync: false
