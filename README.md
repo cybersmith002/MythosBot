@@ -16,6 +16,7 @@ Commands:
 - `/player <name>` — find a player in the latest data
 - `/status` — show the current setup
 - `/panel` — post Refresh/Status buttons
+- `/invite` — post an Add to Server button in this channel
 
 ## For whoever hosts the bot (developer only, one-time)
 

@@ -582,6 +582,19 @@ if commands is not None:
             save_state(bot.state)
         await interaction.response.send_message("**Mythos Leaderboard Controls**\nManual refresh only (no auto-fetch)", view=ControlView(bot))
 
+    @bot.tree.command(name="invite", description="Post an Add to Server button that opens the Discord invite page.")
+    @app_commands.default_permissions(manage_guild=True)
+    async def invite_cmd(interaction: discord.Interaction):
+        if interaction.guild is None:
+            await interaction.response.send_message("Use this in a server.", ephemeral=True)
+            return
+        if not is_manager(interaction):
+            await interaction.response.send_message("You need Manage Server permission.", ephemeral=True)
+            return
+        view = discord.ui.View(timeout=None)
+        view.add_item(discord.ui.Button(label="Add Mythos to a Server", style=discord.ButtonStyle.link, url=f"https://discord.com/oauth2/authorize?client_id={bot.user.id}&scope=bot%20applications.commands&permissions=2147568640"))
+        await interaction.response.send_message("**Add Mythos to your server**\nClick the button below, pick a server where you have Manage Server permission, and authorize.", view=view)
+
 def valid_webhook_url(url):
     try:
         u = urllib.parse.urlparse(str(url))
