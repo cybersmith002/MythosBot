@@ -362,6 +362,10 @@ if commands is not None:
             return
         gcfg = get_guild_cfg(bot.state, interaction.guild_id)
         target = channel_for_category(gcfg, cat_name)
+        if not target and not gcfg.get("channels") and not gcfg.get("channel_id"):
+            gcfg["channel_id"] = str(interaction.channel_id)
+            save_state(bot.state)
+            target = str(interaction.channel_id)
         if not target:
             await interaction.response.send_message(f"No channel set for {cat_name}. Use `/set {cat_name.lower()} #channel` first.", ephemeral=True)
             return
