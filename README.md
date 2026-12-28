@@ -19,13 +19,12 @@ Commands:
 
 ## For whoever hosts the bot (developer only, one-time)
 
-### Option 1: Docker on Render, Railway, Fly, or your own server
+### Option 1: Docker on a computer you already own (free)
 
 - Set the `DISCORD_BOT_TOKEN` environment variable. Do not put a token in the image or commit `bot_config.json`.
-- Locally: `docker build -t mythos-bot .` then `docker run -e DISCORD_BOT_TOKEN=... mythos-bot`
-- Render: this repo includes `render.yaml` for a background worker using the Dockerfile. Set `DISCORD_BOT_TOKEN` in the Render dashboard.
-- Railway/Fly/other hosts: point them at the Dockerfile and set the same environment variable.
-- Note: host filesystems may be temporary. On Render the worker filesystem is ephemeral, so `bot_state.json` resets on redeploy. After a redeploy, run `/set` again in each server.
+- Locally: `docker build -t mythos-bot .` then `docker run -e DISCORD_BOT_TOKEN=... mythos-bot`, or use `docker-compose.yml` with a local `.env` file.
+- Leave that computer, old laptop, or Raspberry Pi plugged in and online. It hosts the bot for every server that invites it.
+- Note: if the storage is wiped, `bot_state.json` resets. After a redeploy, run `/set` again in each server.
 
 ### Option 2: Run it locally
 
