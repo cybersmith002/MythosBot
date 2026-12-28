@@ -1,0 +1,4 @@
+﻿{
+  "token": "PASTE_YOUR_BOT_TOKEN_HERE",
+  "webhook_url": "OPTIONAL_DISCORD_WEBHOOK_URL_FOR_NO_HOST_MODE"
+}
