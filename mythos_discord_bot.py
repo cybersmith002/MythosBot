@@ -320,10 +320,10 @@ if commands is not None:
             await interaction.followup.send("You need Manage Server permission.", ephemeral=True)
             return
         if bot.fetch_lock.locked():
-            await interaction.followup.send("A fetch is already running. Try again in a few seconds.", ephemeral=True)
+            await interaction.followup.send("Fetch already running.", ephemeral=True)
             return
         if now() - bot.fetch_last.get(interaction.guild_id, 0) < 10:
-            await interaction.followup.send("Please wait a few seconds between fetches.", ephemeral=True)
+            await interaction.followup.send("Wait a few seconds.", ephemeral=True)
             return
         bot.fetch_last[interaction.guild_id] = now()
         gcfg = get_guild_cfg(bot.state, interaction.guild_id)
@@ -340,7 +340,7 @@ if commands is not None:
             bot.last_captured_at = captured_at
             if not results:
                 err = "; ".join([f"{k}: {v}" for k, v in errors.items()]) or "Unknown error"
-                await interaction.followup.send(f"No leaderboard data fetched. {err}", ephemeral=True)
+                await interaction.followup.send(f"Fetch failed: {err}", ephemeral=True)
                 return
             ok, msg = await post_results_to_guild(bot, interaction.guild_id, results, captured_at, bot.state, force=force)
             if ok:
@@ -351,7 +351,7 @@ if commands is not None:
                     extra = " | Errors: " + "; ".join([f"{k}: {v}" for k, v in errors.items()])
                 await interaction.followup.send(f"{msg}{extra}", ephemeral=True)
             else:
-                await interaction.followup.send(f"Fetched data but could not post: {msg}", ephemeral=True)
+                await interaction.followup.send(f"Post failed: {msg}", ephemeral=True)
 
     async def post_one_category(interaction: discord.Interaction, cat_name: str, skill: str):
         if interaction.guild is None:
@@ -367,10 +367,10 @@ if commands is not None:
             return
         await interaction.response.defer(ephemeral=True, thinking=True)
         if bot.fetch_lock.locked():
-            await interaction.followup.send("A fetch is already running. Try again in a few seconds.", ephemeral=True)
+            await interaction.followup.send("Fetch already running.", ephemeral=True)
             return
         if now() - bot.fetch_last.get(interaction.guild_id, 0) < 10:
-            await interaction.followup.send("Please wait a few seconds between fetches.", ephemeral=True)
+            await interaction.followup.send("Wait a few seconds.", ephemeral=True)
             return
         bot.fetch_last[interaction.guild_id] = now()
         async with bot.fetch_lock:
@@ -380,7 +380,7 @@ if commands is not None:
                 await interaction.followup.send(f"Fetch failed: {e}", ephemeral=True)
                 return
             if not isinstance(entries, list):
-                await interaction.followup.send(f"No data fetched for {cat_name}. {err or ''}".strip(), ephemeral=True)
+                await interaction.followup.send(f"Fetch failed for {cat_name}: {err or ''}".strip(), ephemeral=True)
                 return
             results = {cat_name: entries}
             bot.last_results = (bot.last_results or {})
@@ -401,7 +401,7 @@ if commands is not None:
                 await interaction.response.send_message("Use this in a server.", ephemeral=True)
                 return False
             if not is_manager_member(interaction.user):
-                await interaction.response.send_message("You need Manage Server permission to use this.", ephemeral=True)
+                await interaction.response.send_message("You need Manage Server permission.", ephemeral=True)
                 return False
             return True
 
@@ -425,17 +425,16 @@ if commands is not None:
             last = self.bot_ref.state.get("last_run_at")
             last_str = datetime.fromtimestamp(last, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if last else "never"
             chan_map = gcfg.get("channels", {})
-            mapping = ", ".join([f"{k}: <#{v}>" for k, v in chan_map.items()]) if chan_map else "none (using default)"
-            msg = (f"**Mythos Bot Status**\n"
-                   f"Default channel: {('<#' + str(channel_id) + '>') if channel_id else 'not set'}\n"
-                   f"Per-category: {mapping}\n"
-                   f"Last fetch: {last_str}\n"
-                   f"Mode: slash commands only (no auto-fetch)")
+            mapping = ", ".join([f"{k}: <#{v}>" for k, v in chan_map.items()]) if chan_map else "none"
+            msg = (f"**Status**\n"
+                   f"Default: {('<#' + str(channel_id) + '>') if channel_id else 'not set'}\n"
+                   f"Per category: {mapping}\n"
+                   f"Last fetch: {last_str}")
             await interaction.response.send_message(msg, ephemeral=True)
 
-    @bot.tree.command(name="set", description="Set a leaderboard to post in a specific channel. Example: /set level #leaderboards")
+    @bot.tree.command(name="set", description="Set a leaderboard channel. Example: /set level #leaderboards")
     @app_commands.default_permissions(manage_guild=True)
-    @app_commands.describe(category="Leaderboard category (or all)", channel="Target channel")
+    @app_commands.describe(category="Category", channel="Channel")
     @app_commands.choices(category=[
         app_commands.Choice(name="all", value="All"),
         app_commands.Choice(name="level", value="Level"),
@@ -456,15 +455,15 @@ if commands is not None:
             gcfg["channel_id"] = str(channel.id)
             gcfg["channels"] = {}
             save_state(bot.state)
-            await interaction.response.send_message(f"All leaderboards will post to {channel.mention} (default).", ephemeral=True)
+            await interaction.response.send_message(f"All leaderboards: {channel.mention}", ephemeral=True)
             return
         gcfg.setdefault("channels", {})[category.value] = str(channel.id)
         if not gcfg.get("channel_id"):
             gcfg["channel_id"] = str(channel.id)
         save_state(bot.state)
-        await interaction.response.send_message(f"{category.value} leaderboard will post to {channel.mention}.", ephemeral=True)
+        await interaction.response.send_message(f"{category.value}: {channel.mention}", ephemeral=True)
 
-    @bot.tree.command(name="status", description="Show Mythos bot status.")
+    @bot.tree.command(name="status", description="Show setup")
     @app_commands.default_permissions(manage_guild=True)
     async def status_cmd(interaction: discord.Interaction):
         if interaction.guild is None:
@@ -478,16 +477,14 @@ if commands is not None:
         last = bot.state.get("last_run_at")
         last_str = datetime.fromtimestamp(last, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if last else "never"
         chan_map = gcfg.get("channels", {})
-        mapping = ", ".join([f"{k}: <#{v}>" for k, v in chan_map.items()]) if chan_map else "none (using default)"
-        msg = (f"**Mythos Bot Status**\n"
-               f"Default channel: {('<#' + str(channel_id) + '>') if channel_id else 'not set'}\n"
-               f"Per-category: {mapping}\n"
-               f"Last fetch: {last_str}\n"
-               f"Source: https://playmythosonline.com/leaderboard\n"
-               f"Mode: slash commands only (no auto-fetch)")
+        mapping = ", ".join([f"{k}: <#{v}>" for k, v in chan_map.items()]) if chan_map else "none"
+        msg = (f"**Status**\n"
+               f"Default: {('<#' + str(channel_id) + '>') if channel_id else 'not set'}\n"
+               f"Per category: {mapping}\n"
+               f"Last fetch: {last_str}")
         await interaction.response.send_message(msg, ephemeral=True)
 
-    @bot.tree.command(name="fetchnow", description="Fetch and update all leaderboards now (sequential).")
+    @bot.tree.command(name="fetchnow", description="Update all five leaderboards")
     @app_commands.default_permissions(manage_guild=True)
     async def fetchnow_cmd(interaction: discord.Interaction):
         if interaction.guild is None:
@@ -499,7 +496,7 @@ if commands is not None:
         await interaction.response.defer(ephemeral=True, thinking=True)
         await do_fetch_and_post(interaction, force=True)
 
-    @bot.tree.command(name="all", description="Fetch and update all leaderboards now (alias).")
+    @bot.tree.command(name="all", description="Update all five leaderboards")
     @app_commands.default_permissions(manage_guild=True)
     async def all_cmd(interaction: discord.Interaction):
         if interaction.guild is None:
@@ -511,38 +508,38 @@ if commands is not None:
         await interaction.response.defer(ephemeral=True, thinking=True)
         await do_fetch_and_post(interaction, force=True)
 
-    @bot.tree.command(name="level", description="Fetch and update only the Level Top 50 leaderboard.")
+    @bot.tree.command(name="level", description="Update the Level leaderboard")
     @app_commands.default_permissions(manage_guild=True)
     async def level_cmd(interaction: discord.Interaction):
         await post_one_category(interaction, "Level", "level")
 
-    @bot.tree.command(name="melee", description="Fetch and update only the Melee Top 50 leaderboard.")
+    @bot.tree.command(name="melee", description="Update the Melee leaderboard")
     @app_commands.default_permissions(manage_guild=True)
     async def melee_cmd(interaction: discord.Interaction):
         await post_one_category(interaction, "Melee", "melee")
 
-    @bot.tree.command(name="distance", description="Fetch and update only the Distance Top 50 leaderboard.")
+    @bot.tree.command(name="distance", description="Update the Distance leaderboard")
     @app_commands.default_permissions(manage_guild=True)
     async def distance_cmd(interaction: discord.Interaction):
         await post_one_category(interaction, "Distance", "distance")
 
-    @bot.tree.command(name="magic", description="Fetch and update only the Magic Top 50 leaderboard.")
+    @bot.tree.command(name="magic", description="Update the Magic leaderboard")
     @app_commands.default_permissions(manage_guild=True)
     async def magic_cmd(interaction: discord.Interaction):
         await post_one_category(interaction, "Magic", "magic")
 
-    @bot.tree.command(name="defense", description="Fetch and update only the Defence Top 50 leaderboard.")
+    @bot.tree.command(name="defense", description="Update the Defence leaderboard")
     @app_commands.default_permissions(manage_guild=True)
     async def defense_cmd(interaction: discord.Interaction):
         await post_one_category(interaction, "Defence", "defence")
 
-    @bot.tree.command(name="defence", description="Fetch and update only the Defence Top 50 leaderboard.")
+    @bot.tree.command(name="defence", description="Update the Defence leaderboard")
     @app_commands.default_permissions(manage_guild=True)
     async def defence_cmd(interaction: discord.Interaction):
         await post_one_category(interaction, "Defence", "defence")
 
-    @bot.tree.command(name="player", description="Find a player in the latest fetched leaderboards.")
-    @app_commands.describe(name="Player name to search for")
+    @bot.tree.command(name="player", description="Look up a player")
+    @app_commands.describe(name="Player name")
     async def player_cmd(interaction: discord.Interaction, name: str):
         query = name.strip().lower()
         if not query:
@@ -559,9 +556,9 @@ if commands is not None:
         if hits:
             await interaction.response.send_message("**Player lookup**\n" + "\n".join(hits), ephemeral=True)
         else:
-            await interaction.response.send_message("No results for that player in the latest fetched data. Run `/all` or a category command first.", ephemeral=True)
+            await interaction.response.send_message("Not found. Run `/all` first.", ephemeral=True)
 
-    @bot.tree.command(name="panel", description="Post control buttons (Refresh / Status).")
+    @bot.tree.command(name="panel", description="Post control buttons")
     @app_commands.default_permissions(manage_guild=True)
     async def panel_cmd(interaction: discord.Interaction):
         if interaction.guild is None:
@@ -574,9 +571,9 @@ if commands is not None:
         if not gcfg.get("channel_id") and not gcfg.get("channels"):
             gcfg["channel_id"] = str(interaction.channel_id)
             save_state(bot.state)
-        await interaction.response.send_message("**Mythos Leaderboard Controls**\nManual refresh only (no auto-fetch)", view=ControlView(bot))
+        await interaction.response.send_message("**Mythos controls**", view=ControlView(bot))
 
-    @bot.tree.command(name="invite", description="Post an Add to Server button that opens the Discord invite page.")
+    @bot.tree.command(name="invite", description="Post Add to Server button")
     @app_commands.default_permissions(manage_guild=True)
     async def invite_cmd(interaction: discord.Interaction):
         if interaction.guild is None:
@@ -587,7 +584,7 @@ if commands is not None:
             return
         view = discord.ui.View(timeout=None)
         view.add_item(discord.ui.Button(label="Add Mythos to a Server", style=discord.ButtonStyle.link, url=f"https://discord.com/oauth2/authorize?client_id={bot.user.id}&scope=bot%20applications.commands&permissions=2147568640"))
-        await interaction.response.send_message("**Add Mythos to your server**\nClick the button below, pick a server where you have Manage Server permission, and authorize.", view=view)
+        await interaction.response.send_message("**Add Mythos to your server:**", view=view)
 
 def valid_webhook_url(url):
     try:
@@ -616,7 +613,7 @@ def run_webhook_once():
     if not webhook_url:
         raise SystemExit("Missing webhook_url in bot_config.json (or DISCORD_WEBHOOK_URL env).")
     if not valid_webhook_url(webhook_url):
-        raise SystemExit("Invalid webhook URL. Expected an https://discord.com/api/webhooks/... URL.")
+        raise SystemExit("Invalid webhook URL.")
     state = load_state()
     gcfg = state.setdefault("webhook", {"message_ids": {}, "last": {}})
     msg_ids = gcfg.setdefault("message_ids", {})
@@ -659,12 +656,12 @@ def main():
     if "--webhook-once" in sys.argv:
         raise SystemExit(run_webhook_once())
     if commands is None:
-        raise SystemExit("discord.py is not installed. Install it for bot mode, or use --webhook-once for no-host mode.")
+        raise SystemExit("discord.py not installed. Install requirements.txt or use --webhook-once.")
     config = load_config()
     token = config.get("token") or os.environ.get("DISCORD_BOT_TOKEN")
     if not token or token == "PASTE_YOUR_BOT_TOKEN_HERE":
         raise SystemExit("Set your bot token in bot_config.json (or DISCORD_BOT_TOKEN env var).")
-    log("Starting Mythos Discord Bot (manual slash commands)...")
+    log("Starting bot...")
     bot.run(token)
 
 if __name__ == "__main__":

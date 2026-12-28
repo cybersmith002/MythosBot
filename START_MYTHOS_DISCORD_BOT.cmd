@@ -1,5 +1,5 @@
 @echo off
 cd /d "%~dp0"
-echo Starting Mythos Discord Bot...
+echo Starting bot...
 python mythos_discord_bot.py
 pause
