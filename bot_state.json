@@ -1,5 +1,5 @@
 {
-  "last_run_at": 1798447453,
+  "last_run_at": 1798487761,
   "webhook": {
     "message_ids": {
       "Level": [],
@@ -14,27 +14,22 @@
           [
             "E X U R A",
             "Magic",
-            258
+            260
           ],
           [
             "B U G A D A O",
             "Distance",
-            247
-          ],
-          [
-            "Itero",
-            "Distance",
-            216
+            255
           ],
           [
             "O Z Z Y X",
             "Distance",
-            215
+            217
           ],
           [
             "Kfebalz",
             "Distance",
-            208
+            209
           ],
           [
             "Ryos",
@@ -42,14 +37,24 @@
             208
           ],
           [
-            "Rip",
-            "Distance",
-            191
-          ],
-          [
             "Dafpos",
             "Magic",
-            187
+            200
+          ],
+          [
+            "Rip",
+            "Distance",
+            195
+          ],
+          [
+            "Jam",
+            "Distance",
+            192
+          ],
+          [
+            "Kirito Sz",
+            "Distance",
+            185
           ],
           [
             "Yay Anaa",
@@ -57,39 +62,24 @@
             185
           ],
           [
-            "Jam",
-            "Distance",
-            183
-          ],
-          [
-            "Kirito Sz",
-            "Distance",
-            181
-          ],
-          [
             "Dagoth",
             "Distance",
             180
           ],
           [
-            "Hades",
-            "Distance",
+            "Lampacka",
+            "Melee",
             179
           ],
           [
-            "Ell Japones",
-            "Distance",
-            177
-          ],
-          [
-            "Lampacka",
+            "Naraku",
             "Melee",
             176
           ],
           [
-            "Naraku",
+            "Dmg",
             "Magic",
-            176
+            173
           ],
           [
             "Dio",
@@ -97,14 +87,14 @@
             173
           ],
           [
-            "Dmg",
-            "Magic",
-            168
-          ],
-          [
             "Polato",
             "Distance",
-            166
+            170
+          ],
+          [
+            "Hlebarkata",
+            "Distance",
+            169
           ],
           [
             "Jkiller",
@@ -112,17 +102,27 @@
             164
           ],
           [
-            "A P O L L O",
+            "Will",
+            "Distance",
+            164
+          ],
+          [
+            "Crane Killa",
             "Distance",
             162
           ],
           [
-            "Hlebarkata",
-            "Distance",
+            "Teoritta",
+            "Magic",
             161
           ],
           [
             "Temp",
+            "Distance",
+            154
+          ],
+          [
+            "Brat",
             "Distance",
             153
           ],
@@ -132,72 +132,67 @@
             153
           ],
           [
-            "Brat",
+            "Trucito",
             "Distance",
-            152
-          ],
-          [
-            "Teoritta",
-            "Magic",
-            152
-          ],
-          [
-            "Crane Killa",
-            "Distance",
-            150
+            151
           ],
           [
             "Itsbeastymf",
             "Magic",
-            147
-          ],
-          [
-            "F A K E",
-            "Magic",
-            146
-          ],
-          [
-            "Alucard",
-            "Magic",
-            144
-          ],
-          [
-            "Patox",
-            "Magic",
-            143
-          ],
-          [
-            "Will",
-            "Distance",
-            142
-          ],
-          [
-            "Chaoyue",
-            "Melee",
-            142
-          ],
-          [
-            "Ego",
-            "Distance",
-            142
-          ],
-          [
-            "Juuuzo",
-            "Distance",
-            139
+            150
           ],
           [
             "Asaiibr",
             "Melee",
-            137
+            150
+          ],
+          [
+            "F A K E",
+            "Magic",
+            149
+          ],
+          [
+            "Alucard",
+            "Magic",
+            149
+          ],
+          [
+            "Chaoyue",
+            "Melee",
+            146
+          ],
+          [
+            "Ego",
+            "Distance",
+            145
           ],
           [
             "Naiko",
             "Distance",
-            137
+            144
           ],
           [
-            "Trucito",
+            "Juuuzo",
+            "Distance",
+            142
+          ],
+          [
+            "Krailos",
+            "Melee",
+            141
+          ],
+          [
+            "Boris",
+            "Magic",
+            141
+          ],
+          [
+            "Mr Mube Legend",
+            "Distance",
+            138
+          ],
+          [
+            "F A R I O N",
             "Distance",
             135
           ],
@@ -207,24 +202,14 @@
             135
           ],
           [
-            "F A R I O N",
+            "Idaia",
             "Distance",
-            131
+            127
           ],
           [
-            "Mr Mube Legend",
-            "Distance",
-            131
-          ],
-          [
-            "Boris",
-            "Magic",
-            130
-          ],
-          [
-            "Krailos",
+            "Xskaito",
             "Melee",
-            128
+            127
           ],
           [
             "Apela",
@@ -232,14 +217,9 @@
             126
           ],
           [
-            "Idaia",
-            "Distance",
-            122
-          ],
-          [
             "Miya",
             "Distance",
-            120
+            121
           ],
           [
             "Zealot",
@@ -247,19 +227,39 @@
             120
           ],
           [
-            "Bio",
+            "Causa Mortis",
             "Distance",
-            118
+            119
           ],
           [
-            "Causa Mortis",
-            "Melee",
-            118
+            "Bio",
+            "Distance",
+            119
+          ],
+          [
+            "Bokkeron",
+            "Distance",
+            117
           ],
           [
             "Shadow",
             "Magic",
+            117
+          ],
+          [
+            "King Terpy Dabz",
+            "Distance",
             116
+          ],
+          [
+            "Nub",
+            "Magic",
+            115
+          ],
+          [
+            "Clover Knight",
+            "Distance",
+            115
           ]
         ]
       },
@@ -268,42 +268,47 @@
           [
             "Lampacka",
             "Melee",
-            163
+            165
           ],
           [
             "Asaiibr",
             "Melee",
-            140
-          ],
-          [
-            "Chaoyue",
-            "Melee",
-            134
+            149
           ],
           [
             "Krailos",
             "Melee",
-            133
+            144
+          ],
+          [
+            "Chaoyue",
+            "Melee",
+            144
           ],
           [
             "Xskaito",
             "Melee",
-            118
+            129
+          ],
+          [
+            "Chise",
+            "Melee",
+            125
+          ],
+          [
+            "Cogulandia",
+            "Melee",
+            115
           ],
           [
             "Causa Mortis",
-            "Melee",
+            "Distance",
             114
           ],
           [
             "Dmg",
             "Magic",
-            111
-          ],
-          [
-            "Chise",
-            "Melee",
-            111
+            112
           ],
           [
             "Ice Ice Baby",
@@ -311,14 +316,19 @@
             110
           ],
           [
-            "Cogulandia",
-            "Melee",
-            109
-          ],
-          [
             "Nub",
             "Magic",
             108
+          ],
+          [
+            "Idate",
+            "Melee",
+            108
+          ],
+          [
+            "Cruffsage",
+            "Melee",
+            105
           ],
           [
             "King Terpy Dabz",
@@ -326,18 +336,13 @@
             105
           ],
           [
-            "Idate",
-            "Melee",
-            105
-          ],
-          [
-            "Cruffsage",
-            "Distance",
-            104
+            "Brick",
+            "Magic",
+            103
           ],
           [
             "Lukzner",
-            "Melee",
+            "Distance",
             102
           ],
           [
@@ -346,9 +351,9 @@
             102
           ],
           [
-            "Brick",
-            "Melee",
-            102
+            "Ryos",
+            "Distance",
+            101
           ],
           [
             "Gaemara",
@@ -356,8 +361,8 @@
             101
           ],
           [
-            "Ryos",
-            "Distance",
+            "Dafpos",
+            "Magic",
             101
           ],
           [
@@ -368,11 +373,6 @@
           [
             "Bokkeron",
             "Distance",
-            101
-          ],
-          [
-            "Dafpos",
-            "Magic",
             101
           ],
           [
@@ -397,17 +397,12 @@
           ],
           [
             "Darkvenom",
-            "Distance",
+            "Magic",
             100
           ],
           [
             "Bigpapazigs",
             "Distance",
-            100
-          ],
-          [
-            "Bestial",
-            "Magic",
             100
           ],
           [
@@ -446,14 +441,19 @@
             97
           ],
           [
+            "Hromcz",
+            "Melee",
+            96
+          ],
+          [
             "Peace Karma Kun",
             "Magic",
             96
           ],
           [
-            "Hromcz",
-            "Distance",
-            96
+            "Apela",
+            "Magic",
+            95
           ],
           [
             "Itsbeastymf",
@@ -461,8 +461,8 @@
             95
           ],
           [
-            "Apela",
-            "Magic",
+            "Uyebishe",
+            "Melee",
             95
           ],
           [
@@ -482,7 +482,7 @@
           ],
           [
             "Kacpi",
-            "Distance",
+            "Melee",
             86
           ],
           [
@@ -506,13 +506,13 @@
             85
           ],
           [
-            "Uyebishe",
-            "Melee",
-            85
+            "Abdultheio",
+            "Magic",
+            84
           ],
           [
-            "Abdultheio",
-            "Melee",
+            "Rip",
+            "Distance",
             83
           ]
         ]
@@ -522,47 +522,52 @@
           [
             "B U G A D A O",
             "Distance",
-            194
-          ],
-          [
-            "O Z Z Y X",
-            "Distance",
-            174
+            200
           ],
           [
             "Ryos",
             "Distance",
-            174
+            179
           ],
           [
-            "Itero",
+            "O Z Z Y X",
             "Distance",
-            167
+            176
           ],
           [
             "Kfebalz",
             "Distance",
-            164
+            168
           ],
           [
             "Dagoth",
             "Distance",
-            161
-          ],
-          [
-            "Rip",
-            "Distance",
-            154
+            162
           ],
           [
             "Naiko",
             "Distance",
-            153
+            160
           ],
           [
             "Kirito Sz",
             "Distance",
-            152
+            159
+          ],
+          [
+            "Rip",
+            "Distance",
+            157
+          ],
+          [
+            "Jam",
+            "Distance",
+            157
+          ],
+          [
+            "Polato",
+            "Distance",
+            154
           ],
           [
             "Yay Anaa",
@@ -570,37 +575,27 @@
             151
           ],
           [
-            "Polato",
-            "Distance",
-            151
-          ],
-          [
-            "Jam",
-            "Distance",
-            149
-          ],
-          [
-            "Ell Japones",
-            "Distance",
-            144
-          ],
-          [
-            "A P O L L O",
-            "Distance",
-            138
-          ],
-          [
-            "Hades",
-            "Distance",
-            136
-          ],
-          [
             "Ego",
             "Distance",
-            136
+            143
           ],
           [
             "Hlebarkata",
+            "Distance",
+            140
+          ],
+          [
+            "Brat",
+            "Distance",
+            139
+          ],
+          [
+            "Will",
+            "Distance",
+            139
+          ],
+          [
+            "Trucito",
             "Distance",
             135
           ],
@@ -610,19 +605,19 @@
             133
           ],
           [
-            "Brat",
+            "Bokkeron",
+            "Distance",
+            132
+          ],
+          [
+            "Crane Killa",
             "Distance",
             131
           ],
           [
             "Juuuzo",
             "Distance",
-            129
-          ],
-          [
-            "Trucito",
-            "Distance",
-            126
+            131
           ],
           [
             "Temp",
@@ -635,22 +630,12 @@
             125
           ],
           [
-            "Will",
-            "Distance",
-            123
-          ],
-          [
-            "Crane Killa",
-            "Distance",
-            123
-          ],
-          [
-            "Bokkeron",
-            "Distance",
-            122
-          ],
-          [
             "Mr Mube Legend",
+            "Distance",
+            125
+          ],
+          [
+            "King Terpy Dabz",
             "Distance",
             121
           ],
@@ -660,14 +645,19 @@
             120
           ],
           [
-            "King Terpy Dabz",
+            "Miya",
             "Distance",
             118
           ],
           [
-            "Miya",
+            "F A R I O N",
             "Distance",
-            117
+            113
+          ],
+          [
+            "Idaia",
+            "Distance",
+            112
           ],
           [
             "Zealot",
@@ -675,9 +665,9 @@
             112
           ],
           [
-            "F A R I O N",
+            "Icy",
             "Distance",
-            110
+            106
           ],
           [
             "Sya",
@@ -685,13 +675,18 @@
             106
           ],
           [
-            "Gaemara",
+            "Night",
+            "Distance",
+            105
+          ],
+          [
+            "Uyebishe",
             "Melee",
             105
           ],
           [
-            "Idaia",
-            "Distance",
+            "Gaemara",
+            "Melee",
             105
           ],
           [
@@ -700,13 +695,13 @@
             104
           ],
           [
-            "Uyebishe",
-            "Melee",
+            "Brick",
+            "Magic",
             103
           ],
           [
-            "Brick",
-            "Melee",
+            "Clover Knight",
+            "Distance",
             102
           ],
           [
@@ -720,6 +715,11 @@
             101
           ],
           [
+            "Doom",
+            "Distance",
+            100
+          ],
+          [
             "Dafpos",
             "Magic",
             100
@@ -730,18 +730,8 @@
             100
           ],
           [
-            "Night",
-            "Distance",
-            100
-          ],
-          [
             "Bigpapazigs",
             "Distance",
-            100
-          ],
-          [
-            "Bestial",
-            "Magic",
             100
           ],
           [
@@ -752,12 +742,7 @@
           [
             "Josu Vk",
             "Distance",
-            96
-          ],
-          [
-            "Doom",
-            "Distance",
-            96
+            97
           ],
           [
             "Civilized",
@@ -765,9 +750,24 @@
             96
           ],
           [
-            "Icy",
+            "Yoxximare",
             "Distance",
-            94
+            92
+          ],
+          [
+            "Joycee",
+            "Distance",
+            91
+          ],
+          [
+            "Legend",
+            "Distance",
+            91
+          ],
+          [
+            "Kaiju",
+            "Distance",
+            90
           ]
         ]
       },
@@ -776,66 +776,66 @@
           [
             "E X U R A",
             "Magic",
-            214
+            216
           ],
           [
             "Dafpos",
             "Magic",
-            165
+            173
           ],
           [
             "Dmg",
             "Magic",
-            156
+            161
           ],
           [
             "Naraku",
-            "Magic",
+            "Melee",
             151
           ],
           [
             "Jkiller",
             "Magic",
-            146
+            149
           ],
           [
             "Magical Niki",
             "Magic",
-            144
+            145
           ],
           [
             "Teoritta",
             "Magic",
-            134
+            141
           ],
           [
             "Itsbeastymf",
             "Magic",
-            133
+            136
           ],
           [
             "Alucard",
             "Magic",
-            128
-          ],
-          [
-            "Patox",
-            "Magic",
-            126
+            131
           ],
           [
             "Shadow",
+            "Magic",
+            125
+          ],
+          [
+            "F A K E",
+            "Magic",
+            124
+          ],
+          [
+            "Boris",
             "Magic",
             122
           ],
           [
             "Bio",
             "Distance",
-            122
-          ],
-          [
-            "F A K E",
-            "Magic",
             122
           ],
           [
@@ -849,14 +849,24 @@
             117
           ],
           [
-            "Boris",
+            "Dominic",
             "Magic",
-            115
+            116
           ],
           [
             "Das",
             "Magic",
+            114
+          ],
+          [
+            "Fabio",
+            "Magic",
             113
+          ],
+          [
+            "Nub",
+            "Magic",
+            109
           ],
           [
             "Zealot",
@@ -869,17 +879,12 @@
             103
           ],
           [
-            "Chaoyue",
-            "Melee",
-            102
-          ],
-          [
-            "Nub",
-            "Magic",
-            102
-          ],
-          [
             "Brick",
+            "Magic",
+            103
+          ],
+          [
+            "Chaoyue",
             "Melee",
             102
           ],
@@ -919,7 +924,7 @@
             100
           ],
           [
-            "Bestial",
+            "Darkvenom",
             "Magic",
             100
           ],
@@ -931,11 +936,6 @@
           [
             "Peace Omagro",
             "Magic",
-            100
-          ],
-          [
-            "Darkvenom",
-            "Distance",
             100
           ],
           [
@@ -954,39 +954,29 @@
             97
           ],
           [
-            "Dominic",
-            "Magic",
-            94
-          ],
-          [
-            "Fabio",
-            "Magic",
-            94
-          ],
-          [
             "Mr Mube Legend",
             "Distance",
             93
           ],
           [
             "Dracula",
-            "Distance",
-            89
+            "Magic",
+            90
           ],
           [
-            "Hades",
+            "Abdultheio",
+            "Magic",
+            84
+          ],
+          [
+            "Alzubra",
             "Distance",
-            88
+            82
           ],
           [
             "Mage",
             "Magic",
             81
-          ],
-          [
-            "Abdultheio",
-            "Melee",
-            80
           ],
           [
             "Huge",
@@ -999,14 +989,14 @@
             73
           ],
           [
-            "Alzubra",
-            "Magic",
-            71
-          ],
-          [
             "Stapazin",
             "Melee",
-            70
+            72
+          ],
+          [
+            "Shooter",
+            "Magic",
+            68
           ],
           [
             "Peace Negro",
@@ -1019,9 +1009,19 @@
             66
           ],
           [
-            "A P O L L O",
-            "Distance",
-            65
+            "Only Azn",
+            "Melee",
+            62
+          ],
+          [
+            "King Popoff",
+            "Magic",
+            60
+          ],
+          [
+            "Shashlik",
+            "Magic",
+            60
           ]
         ]
       },
@@ -1030,102 +1030,132 @@
           [
             "Naiko",
             "Distance",
-            153
-          ],
-          [
-            "Dmg",
-            "Magic",
-            150
+            159
           ],
           [
             "Ryos",
             "Distance",
-            149
+            158
           ],
           [
             "Chaoyue",
             "Melee",
-            146
+            154
+          ],
+          [
+            "Dmg",
+            "Magic",
+            153
           ],
           [
             "Kfebalz",
             "Distance",
-            145
-          ],
-          [
-            "Lampacka",
-            "Melee",
-            144
-          ],
-          [
-            "Dagoth",
-            "Distance",
-            143
-          ],
-          [
-            "Polato",
-            "Distance",
-            142
-          ],
-          [
-            "Nub",
-            "Magic",
-            141
-          ],
-          [
-            "Dafpos",
-            "Magic",
-            138
+            151
           ],
           [
             "Bokkeron",
             "Distance",
-            137
+            146
           ],
           [
-            "Kirito Sz",
+            "Lampacka",
+            "Melee",
+            146
+          ],
+          [
+            "Polato",
             "Distance",
-            133
+            145
+          ],
+          [
+            "Nub",
+            "Magic",
+            145
+          ],
+          [
+            "Dagoth",
+            "Distance",
+            144
+          ],
+          [
+            "Dafpos",
+            "Magic",
+            141
           ],
           [
             "Asaiibr",
             "Melee",
-            132
+            140
+          ],
+          [
+            "Kirito Sz",
+            "Distance",
+            139
           ],
           [
             "Ego",
             "Distance",
-            132
+            139
           ],
           [
             "Jkiller",
             "Magic",
-            132
+            137
           ],
           [
             "Abdultheio",
-            "Melee",
-            130
-          ],
-          [
-            "O Z Z Y X",
-            "Distance",
-            130
+            "Magic",
+            134
           ],
           [
             "Bio",
             "Distance",
-            130
+            132
+          ],
+          [
+            "Krailos",
+            "Melee",
+            132
+          ],
+          [
+            "O Z Z Y X",
+            "Distance",
+            131
+          ],
+          [
+            "Chise",
+            "Melee",
+            131
           ],
           [
             "B U G A D A O",
             "Distance",
-            127
+            129
           ],
           [
             "Magical Niki",
             "Magic",
+            128
+          ],
+          [
+            "Brat",
+            "Distance",
+            128
+          ],
+          [
+            "Xskaito",
+            "Melee",
             127
+          ],
+          [
+            "Rip",
+            "Distance",
+            126
+          ],
+          [
+            "E X U R A",
+            "Magic",
+            126
           ],
           [
             "Yay Anaa",
@@ -1133,13 +1163,8 @@
             126
           ],
           [
-            "E X U R A",
-            "Magic",
-            125
-          ],
-          [
-            "Rip",
-            "Distance",
+            "Uyebishe",
+            "Melee",
             125
           ],
           [
@@ -1148,27 +1173,42 @@
             124
           ],
           [
-            "Krailos",
-            "Melee",
+            "King Terpy Dabz",
+            "Distance",
             123
           ],
           [
             "Itsbeastymf",
             "Magic",
-            120
+            123
           ],
           [
-            "King Terpy Dabz",
-            "Distance",
-            120
+            "Dominic",
+            "Magic",
+            121
           ],
           [
-            "Xskaito",
+            "Brick",
+            "Magic",
+            121
+          ],
+          [
+            "Teoritta",
+            "Magic",
+            121
+          ],
+          [
+            "Naraku",
             "Melee",
             120
           ],
           [
-            "Naraku",
+            "Hlebarkata",
+            "Distance",
+            120
+          ],
+          [
+            "Shadow",
             "Magic",
             120
           ],
@@ -1178,38 +1218,28 @@
             118
           ],
           [
-            "Brick",
-            "Melee",
-            118
-          ],
-          [
-            "A P O L L O",
-            "Distance",
-            117
-          ],
-          [
-            "Hlebarkata",
-            "Distance",
-            117
-          ],
-          [
-            "Brat",
-            "Distance",
-            117
-          ],
-          [
-            "Uyebishe",
+            "Cogulandia",
             "Melee",
             117
           ],
           [
-            "Chise",
-            "Melee",
+            "Alucard",
+            "Magic",
+            117
+          ],
+          [
+            "Mr Mube Legend",
+            "Distance",
+            117
+          ],
+          [
+            "Trucito",
+            "Distance",
             116
           ],
           [
-            "Shadow",
-            "Magic",
+            "Idate",
+            "Melee",
             116
           ],
           [
@@ -1218,64 +1248,34 @@
             116
           ],
           [
-            "Itero",
-            "Distance",
-            116
-          ],
-          [
-            "Mr Mube Legend",
-            "Distance",
-            116
-          ],
-          [
-            "Alucard",
+            "Boris",
             "Magic",
-            115
-          ],
-          [
-            "Teoritta",
-            "Magic",
-            115
-          ],
-          [
-            "Causa Mortis",
-            "Melee",
-            114
-          ],
-          [
-            "Cogulandia",
-            "Melee",
-            114
-          ],
-          [
-            "Idate",
-            "Melee",
-            114
+            116
           ],
           [
             "F A K E",
             "Magic",
-            113
+            115
           ],
           [
-            "Zealot",
+            "Jam",
             "Distance",
-            113
+            115
+          ],
+          [
+            "Causa Mortis",
+            "Distance",
+            114
           ],
           [
             "Das",
             "Magic",
-            113
-          ],
-          [
-            "Ice Ice Baby",
-            "Distance",
-            112
+            114
           ],
           [
             "Lukzner",
-            "Melee",
-            112
+            "Distance",
+            113
           ]
         ]
       }
