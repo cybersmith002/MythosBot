@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import json, os, time, asyncio, urllib.request, urllib.error, traceback, sys
 from datetime import datetime, timezone
 

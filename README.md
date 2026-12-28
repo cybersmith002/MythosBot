@@ -1,4 +1,4 @@
-﻿# Mythos Leaderboard Discord Bot
+# Mythos Leaderboard Discord Bot
 
 Posts Mythos Online Top 50 leaderboards (Level, Melee, Distance, Magic, Defence) to Discord.
 

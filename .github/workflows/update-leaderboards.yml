@@ -1,4 +1,4 @@
-﻿name: Update Mythos Leaderboards
+name: Update Mythos Leaderboards
 
 on:
   schedule:
