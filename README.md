@@ -1,42 +1,42 @@
 # Mythos Leaderboard Bot
 
-Posts the Mythos Online top 50 leaderboards (Level, Melee, Distance, Magic, Defence) to Discord. It edits the same messages each time.
+Posts the Mythos Online Top 50 leaderboards (Level, Melee, Distance, Magic, Defence) to Discord. One message per leaderboard, edited in place.
 
-## For server owners
+## Add to your server
 
-- Invite link: https://discord.com/oauth2/authorize?client_id=1586892134382960706&scope=bot%20applications.commands&permissions=2147568640
-- Click the link to add the bot and its slash commands to your server. Nothing is posted until a person runs a command.
-- Nothing to install or run. The one-time manual step for an admin: run `/all` in the channel where the leaderboards should go, or run `/set all #channel` first and then `/all` (or a category command).
+1. Open the invite link: https://discord.com/oauth2/authorize?client_id=1586892134382960706&scope=bot%20applications.commands&permissions=2147568640
+2. Pick a server where you have Manage Server permission and click Authorize.
+3. In the channel where the leaderboards should go, an admin runs `/all`.
 
-Commands:
+Nothing is posted until someone runs a command.
 
-- `/set <category> <#channel>` — choose the channel for a leaderboard (`all`, `level`, `melee`, `distance`, `magic`, `defense`)
-- `/all` or `/fetchnow` — update all five leaderboards now
-- `/level`, `/melee`, `/distance`, `/magic`, `/defense`, `/defence` — update one leaderboard
-- `/player <name>` — find a player in the latest data
-- `/status` — show the current setup
+## Commands
+
+- `/set <category> <#channel>` — send one leaderboard to a specific channel (`all`, `level`, `melee`, `distance`, `magic`, `defense`)
+- `/all` — update all five leaderboards now
+- `/fetchnow` — same as `/all`
+- `/level` — update only the Level leaderboard
+- `/melee` — update only the Melee leaderboard
+- `/distance` — update only the Distance leaderboard
+- `/magic` — update only the Magic leaderboard
+- `/defense` — update only the Defence leaderboard
+- `/defence` — same as `/defense`
+- `/player <name>` — find a player in the latest fetched data
+- `/status` — show the current channel setup
 - `/panel` — post Refresh/Status buttons
 - `/invite` — post an Add to Server button in this channel
 
-## For whoever hosts the bot (developer only, one-time)
+Commands that change setup need Manage Server permission.
 
-### Option 1: Docker on a computer you already own (free)
+## Run the bot yourself
 
-- Set the `DISCORD_BOT_TOKEN` environment variable. Do not put a token in the image or commit `bot_config.json`.
-- Locally: `docker build -t mythos-bot .` then `docker run -e DISCORD_BOT_TOKEN=... mythos-bot`, or use `docker-compose.yml` with a local `.env` file.
-- Leave that computer, old laptop, or Raspberry Pi plugged in and online. It hosts the bot for every server that invites it.
-- Note: if the storage is wiped, `bot_state.json` resets. After a redeploy, run `/set` again in each server.
+Only the person hosting the bot needs this. Server owners do not.
 
-### Option 2: Run it locally
+1. Create an app and bot in the Discord Developer Portal. Turn on Public Bot and Guild Install.
+2. Copy `bot_config.example.json` to `bot_config.json` and put your bot token in `token` (or set `DISCORD_BOT_TOKEN`). Never commit `bot_config.json`.
+3. Install dependencies: `python -m pip install -r requirements.txt`
+4. Run it: `python mythos_discord_bot.py` (Windows: `START_MYTHOS_DISCORD_BOT.cmd`)
 
-1. Create a bot in the Discord Developer Portal.
-2. Install dependencies: `python -m pip install -r requirements.txt`
-3. Copy `bot_config.example.json` to `bot_config.json` and put your token in `token`, or set `DISCORD_BOT_TOKEN`.
-4. Run `python mythos_discord_bot.py` (or `START_MYTHOS_DISCORD_BOT.cmd` on Windows).
+Docker instead: `docker build -t mythos-bot .` then `docker run -e DISCORD_BOT_TOKEN=... mythos-bot`
 
-## Optional backup: GitHub Actions webhook mode
-
-No bot stays running. GitHub Actions runs the script on a schedule and posts through a Discord webhook (webhook mode needs no installs; standard library only).
-
-- Set the `DISCORD_WEBHOOK_URL` Actions secret to your channel webhook URL.
-- Or run once locally: `python mythos_discord_bot.py --webhook-once` with `DISCORD_WEBHOOK_URL` set.
+The bot must stay running to answer commands. If `bot_state.json` is lost on a redeploy, run `/set` again in each server.
