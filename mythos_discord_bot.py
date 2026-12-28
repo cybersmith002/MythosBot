@@ -57,12 +57,6 @@ def level_value(v):
         return v
     return iv if 0 <= iv <= 1000000 else v
 
-def save_config(cfg):
-    tmp = CONFIG_PATH + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(cfg, f, indent=2)
-    os.replace(tmp, CONFIG_PATH)
-
 def load_state():
     if os.path.exists(STATE_PATH):
         try:
